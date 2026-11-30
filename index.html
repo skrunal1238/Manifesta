@@ -8,87 +8,83 @@
   @media (prefers-color-scheme: dark) {
     :root { --fg:#e5e7eb; --bg:#111827; --muted:#9ca3af; --line:#374151; --accent:#f59e0b; }
   }
+  * { box-sizing: border-box; }
   body { background:var(--bg); color:var(--fg); margin:0 auto; padding:40px 20px 80px; max-width:720px;
          font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
   h1 { font-size:1.9rem; margin:0 0 .2em; }
   h2 { font-size:1.2rem; margin:2em 0 .5em; border-bottom:1px solid var(--line); padding-bottom:.3em; }
+  .updated { color:var(--muted); margin:0 0 2em; }
+  .lede { font-size:1.05rem; }
   table { border-collapse:collapse; width:100%; margin:1em 0; font-size:.95rem; }
   th,td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
-  th { background:color-mix(in srgb, var(--line) 40%, transparent); }
+  th { background:color-mix(in srgb, var(--line) 40%, transparent); font-weight:600; }
   strong { color:var(--accent); }
   li { margin:.3em 0; }
+  footer { margin-top:3em; padding-top:1em; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; }
+  a { color:var(--accent); }
 </style>
-<h1>Privacy Policy for Manifesta</h1>
 
-<p><strong>Last updated: 30 November 2026</strong></p>
+<h1>Privacy Policy for Manifesta</h1>
+<p class="updated">Last updated: 30 November 2026</p>
 
 <h2>The short version</h2>
-
-<p>Manifesta does not collect, transmit, or share any personal data. Everything you create</p>
-<p>in the app stays on your device.</p>
+<p class="lede">Manifesta does not collect, transmit, or share any personal data. Everything you
+create in the app stays on your device.</p>
 
 <h2>What we collect</h2>
-
 <p><strong>Nothing.</strong></p>
-
-<p>Manifesta has no user accounts, no analytics, no advertising, no crash reporting, and no</p>
-<p>third-party tracking of any kind. We do not operate a server that receives your data.</p>
+<p>Manifesta has no user accounts, no analytics, no advertising, no crash reporting, and no
+third-party tracking of any kind. We do not operate a server that receives your data.</p>
 
 <h2>What the app stores, and where</h2>
-
-<p>Manifesta stores the following on your device only, in a private database that other</p>
-<p>apps cannot read:</p>
-
-<ul><li>Reminders, their schedules, and their completion history</li>
-<li>Habits and habit check-ins</li>
-<li>Goals and milestones</li>
-<li>Focus timer sessions</li>
-<li>Daily reflections</li>
-<li>Your display name and profile photo, if you add them</li>
-<li>Your app settings and preferences</li></ul>
-
-<p>This data never leaves your phone. It is not uploaded, backed up to our servers, or</p>
-<p>transmitted anywhere, because there is nowhere for it to go.</p>
+<p>Manifesta stores the following on your device only, in a private database that other apps
+cannot read:</p>
+<ul>
+  <li>Reminders, their schedules, and their completion history</li>
+  <li>Habits and habit check-ins</li>
+  <li>Goals and milestones</li>
+  <li>Focus timer sessions</li>
+  <li>Daily reflections</li>
+  <li>Your display name and profile photo, if you add them</li>
+  <li>Your app settings and preferences</li>
+</ul>
+<p>This data never leaves your phone. It is not uploaded, backed up to our servers, or
+transmitted anywhere, because there is nowhere for it to go.</p>
 
 <h2>Permissions, and why Manifesta needs them</h2>
-
 <table>
-<tr><th>Permission</th><th>Why</th></tr>
+  <thead>
+    <tr><th>Permission</th><th>Why</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Notifications</td><td>Show your reminders when they are due</td></tr>
+    <tr><td>Alarms &amp; reminders (exact alarm)</td><td>Fire reminders at the precise time you chose</td></tr>
+    <tr><td>Full-screen intent</td><td>Display the ringing alarm over your lock screen</td></tr>
+    <tr><td>Wake lock</td><td>Turn the screen on when an alarm fires</td></tr>
+    <tr><td>Vibrate</td><td>Vibrate during an alarm, if you enable it</td></tr>
+    <tr><td>Run at startup</td><td>Restore your scheduled alarms after a restart</td></tr>
+    <tr><td>Internet / network state</td><td>Reserved for optional cloud backup, which is not enabled in this version</td></tr>
+  </tbody>
 </table>
-<p>|---|---|</p>
-<table>
-<tr><th>Notifications</th><th>Show your reminders when they are due</th></tr>
-<tr><td>Alarms &amp; reminders (exact alarm)</td><td>Fire reminders at the precise time you chose</td></tr>
-<tr><td>Full-screen intent</td><td>Display the ringing alarm over your lock screen</td></tr>
-<tr><td>Wake lock</td><td>Turn the screen on when an alarm fires</td></tr>
-<tr><td>Vibrate</td><td>Vibrate during an alarm, if you enable it</td></tr>
-<tr><td>Run at startup</td><td>Restore your scheduled alarms after a restart</td></tr>
-<tr><td>Internet / network state</td><td>Reserved for optional cloud backup, which is not enabled in this version</td></tr>
-</table>
-
-<p>Manifesta does <strong>not</strong> request access to your contacts, location, camera, microphone,</p>
-<p>call logs, SMS, or files.</p>
+<p>Manifesta does <strong>not</strong> request access to your contacts, location, camera,
+microphone, call logs, SMS, or files.</p>
 
 <h2>Children</h2>
-
-<p>Manifesta is not directed at children under 13 and collects no data from anyone,</p>
-<p>including children.</p>
+<p>Manifesta is not directed at children under 13 and collects no data from anyone,
+including children.</p>
 
 <h2>Deleting your data</h2>
-
-<p>Uninstalling Manifesta permanently deletes all of its data from your device. You can</p>
-<p>also delete individual reminders, habits and goals inside the app at any time.</p>
-
+<p>Uninstalling Manifesta permanently deletes all of its data from your device. You can also
+delete individual reminders, habits and goals inside the app at any time.</p>
 <p>Because we never receive your data, there is no deletion request to make to us.</p>
 
 <h2>Changes to this policy</h2>
-
-<p>If a future version of Manifesta adds optional cloud sync or backup, this policy will be</p>
-<p>updated before that feature ships, and the change will be described here with its date.</p>
-<p>Any such feature would be opt-in.</p>
+<p>If a future version of Manifesta adds optional cloud sync or backup, this policy will be
+updated before that feature ships, and the change will be described here with its date. Any
+such feature would be opt-in.</p>
 
 <h2>Contact</h2>
+<p>Questions about this policy: <strong><a href="mailto:manifesta@techventaz.com">manifesta@techventaz.com</a></strong></p>
 
-<p>Questions about this policy: <strong>manifesta@techventaz.com</strong></p>
-
+<footer>Manifesta is published by TechVentaz Solutions, Ahmedabad, India.</footer>
 </html>
