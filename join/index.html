@@ -40,22 +40,35 @@
 
   <a class="btn" id="open" href="#">Open in Manifesta</a>
   <a class="btn ghost" id="store"
-     href="https://play.google.com/store/apps/details?id=com.techventaz.manifesta">Get the app</a>
+     href="https://play.google.com/store/apps/details?id=com.techventaz.manifesta">Get the app on Google Play</a>
 
   <p class="hint">Already have Manifesta? Open it, go to <strong>Groups &rarr; Join</strong>
      and enter the code above. Invitations expire after 7 days.</p>
 </div>
 
 <script>
+  var PKG = "com.techventaz.manifesta";
+
   // /Manifesta/join/CODE  ->  CODE
   var parts = location.pathname.split("/").filter(Boolean);
   var code = (parts[parts.length - 1] || "").toUpperCase();
+
+  var codeEl = document.getElementById("code");
+  var openEl = document.getElementById("open");
+  var storeEl = document.getElementById("store");
+
   if (/^[A-Z0-9]{8}$/.test(code)) {
-    document.getElementById("code").textContent = code;
-    document.getElementById("open").href = "manifesta://join/" + code;
+    codeEl.textContent = code;
+    openEl.href = "manifesta://join/" + code;
+
+    // Carry the code through Play so a brand-new install can still join the group.
+    // Play passes `referrer` to the app via the Install Referrer API.
+    storeEl.href = "https://play.google.com/store/apps/details?id=" + PKG +
+      "&referrer=" + encodeURIComponent("utm_source=invite&utm_medium=link&join=" + code);
   } else {
-    document.getElementById("code").textContent = "Invalid link";
-    document.getElementById("open").style.display = "none";
+    codeEl.textContent = "Invalid link";
+    openEl.style.display = "none";
+    storeEl.href = "https://play.google.com/store/apps/details?id=" + PKG;
   }
 </script>
 </html>
