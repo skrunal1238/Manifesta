@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Join a group &mdash; Manifesta</title>
+<style>
+  :root { color-scheme: light dark; --fg:#111827; --bg:#fff; --muted:#4b5563; --line:#e5e7eb; --accent:#f59e0b; --navy:#111827; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg:#e5e7eb; --bg:#111827; --muted:#9ca3af; --line:#374151; }
+  }
+  * { box-sizing:border-box; }
+  body { background:var(--bg); color:var(--fg); margin:0; min-height:100vh; display:flex;
+         align-items:center; justify-content:center; padding:24px 16px;
+         font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  .card { max-width:420px; width:100%; text-align:center; }
+  .mark { width:84px; height:84px; margin:0 auto 20px; display:block; }
+  h1 { font-size:1.5rem; margin:0 0 .3em; }
+  p { color:var(--muted); margin:.4em 0 1.4em; }
+  .code { font:600 1.6rem/1 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.14em;
+          background:color-mix(in srgb, var(--line) 45%, transparent); color:var(--fg);
+          padding:16px 20px; border-radius:12px; display:inline-block; margin-bottom:22px; }
+  .btn { display:block; background:var(--accent); color:#111827; font-weight:600; text-decoration:none;
+         padding:15px 20px; border-radius:999px; margin-bottom:12px; }
+  .btn.ghost { background:transparent; color:var(--fg); border:1px solid var(--line); font-weight:500; }
+  .hint { font-size:.85rem; color:var(--muted); margin-top:20px; }
+</style>
+
+<div class="card">
+  <svg class="mark" viewBox="0 0 108 108" aria-hidden="true">
+    <rect width="108" height="108" rx="24" fill="#111827"/>
+    <circle cx="66" cy="38" r="7" fill="#F59E0B"/>
+    <path d="M34 72 L44 50 L54 64 L64 52 L74 72" fill="none" stroke="#F59E0B"
+          stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+
+  <h1>You have been invited</h1>
+  <p>Join this group on Manifesta to share progress with family and friends.</p>
+
+  <div class="code" id="code">&mdash;</div>
+
+  <a class="btn" id="open" href="#">Open in Manifesta</a>
+  <a class="btn ghost" id="store"
+     href="https://play.google.com/store/apps/details?id=com.techventaz.manifesta">Get the app on Google Play</a>
+
+  <p class="hint">Already have Manifesta? Open it, go to <strong>Groups &rarr; Join</strong>
+     and enter the code above. Invitations expire after 7 days.</p>
+</div>
+
+<script>
+  var PKG = "com.techventaz.manifesta";
+
+  // /Manifesta/join/CODE  ->  CODE
+  var parts = location.pathname.split("/").filter(Boolean);
+  var code = (parts[parts.length - 1] || "").toUpperCase();
+
+  var codeEl = document.getElementById("code");
+  var openEl = document.getElementById("open");
+  var storeEl = document.getElementById("store");
+
+  if (/^[A-Z0-9]{8}$/.test(code)) {
+    codeEl.textContent = code;
+    openEl.href = "manifesta://join/" + code;
+
+    // Carry the code through Play so a brand-new install can still join the group.
+    // Play passes `referrer` to the app via the Install Referrer API.
+    storeEl.href = "https://play.google.com/store/apps/details?id=" + PKG +
+      "&referrer=" + encodeURIComponent("utm_source=invite&utm_medium=link&join=" + code);
+  } else if (parts.indexOf("join") !== -1) {
+    codeEl.textContent = "Invalid link";
+    openEl.style.display = "none";
+    storeEl.href = "https://play.google.com/store/apps/details?id=" + PKG;
+  } else {
+    // Not an invitation URL at all - this file is also GitHub Pages' 404 handler.
+    document.querySelector("h1").textContent = "Page not found";
+    document.querySelector(".card p").textContent =
+      "That link does not point anywhere on this site.";
+    codeEl.style.display = "none";
+    openEl.style.display = "none";
+    storeEl.href = "https://play.google.com/store/apps/details?id=" + PKG;
+    document.querySelector(".hint").textContent = "";
+  }
+</script>
+</html>
